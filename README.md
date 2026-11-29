@@ -66,6 +66,8 @@ dotnet docfx serve $env:TEMP/vh-developer-site/_site
 
 `template/layout/_master.tmpl` is DocFX's own layout with a canonical link added: compare it with the new DocFX's
 `templates/modern/layout/_master.tmpl` when `.config/dotnet-tools.json` moves to another version.
+Its top bar's logo is www's hood without a circle, inline so it takes the theme's text colour, and the bar ends with
+a link back to www.vpnhood.com, outside the menu, which lists only this site's sections.
 The layout also links the site's icons, all in `images/`: `favicon.svg` and `favicon.ico`, copies of www.vpnhood.com's,
 for the browser tab, and for an installed site `site.webmanifest`, `icon-192.png`, `icon-512.png` and
 `apple-touch-icon.png`, www's icon with a DEV ribbon, the apple-touch icon on white, as iOS fills a transparent

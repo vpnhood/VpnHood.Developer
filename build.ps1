@@ -324,7 +324,6 @@ Copy-Item (Join-Path $PSScriptRoot "template") $WorkDir -Recurse
 Copy-Item (Join-Path $PSScriptRoot "toc.yml") $WorkDir
 Copy-Item (Join-Path $PSScriptRoot "filterConfig.yml") $WorkDir
 Copy-Item (Join-Path $PSScriptRoot "images") $WorkDir -Recurse
-Copy-Item (Join-Path $vpnHood "VpnHood.png") (Join-Path $WorkDir "images/logo.png")
 Write-Text (Join-Path $WorkDir "robots.txt") "User-agent: *`nAllow: /`nSitemap: $($BaseUrl)sitemap.xml`n"
 
 # the API in one group: a global TargetFramework would reach every referenced project too and break their types
