@@ -7,3 +7,7 @@ apiRules:
 - exclude:
     uidRegex: ^WinRT$
     type: Namespace
+# The app's debug-only relay tools, reached by a debug command: no app built on VpnHood calls them, so the reference
+# leaves out their namespaces, types and members.
+- exclude:
+    uidRegex: Starlink
