@@ -191,11 +191,11 @@
                    Text = 'Connecting, servers and access keys, settings, profiles, accounts and ads, behind the API a UI reads the app through.'
                    Packages = @('VpnHood.AppLogic.App') }
                 @{ Title = 'Sell premium'
-                   Text = 'Billing through Google Play and the App Store, and accounts and web purchases through your portal.'
-                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay', 'VpnHood.AppLogic.Stores.AppStore', 'VpnHood.AppLogic.Portal') }
+                   Text = 'Billing through Google Play, Galaxy Store and the App Store, sign-in with Google on any Android store, and accounts and web purchases through your portal.'
+                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay', 'VpnHood.AppLogic.Stores.GalaxyStore', 'VpnHood.AppLogic.Stores.AppStore', 'VpnHood.AppLogic.Accounts.Google.Android', 'VpnHood.AppLogic.Portal') }
                 @{ Title = 'Keep it updated'
-                   Text = 'Updates from Google Play, the App Store and the Microsoft Store, or a website APK that downloads and installs its own.'
-                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay.Core', 'VpnHood.AppLogic.Stores.AppStore.Core', 'VpnHood.AppLogic.Stores.MicrosoftStore.Core', 'VpnHood.AppLogic.Stores.AndroidWeb') }
+                   Text = 'Updates from Google Play, Galaxy Store, the App Store and the Microsoft Store, or a website APK that downloads and installs its own.'
+                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay.Core', 'VpnHood.AppLogic.Stores.GalaxyStore.Core', 'VpnHood.AppLogic.Stores.AppStore.Core', 'VpnHood.AppLogic.Stores.MicrosoftStore.Core', 'VpnHood.AppLogic.Stores.AndroidWeb') }
                 @{ Title = 'Show ads'
                    Text = 'AdMob''s app-open, interstitial and rewarded ads, with Google''s consent form.'
                    Packages = @('VpnHood.AppLogic.Ads.AdMob.Android') }
@@ -231,13 +231,14 @@
                        'AppLogic.Api.WebHost: serve the API, and a web UI''s files, over HTTP.'
                        'AppLogic.Api.HttpClients: reach the app''s web host from somewhere else.') }
                 @{ Name = 'Stores'; Segment = 'Stores'; Art = 'images/group-stores.svg'
-                   Text = 'Billing, sign-in, updates and reviews through Google Play, the App Store and the Microsoft Store.'
+                   Text = 'Billing, sign-in, updates and reviews through Google Play, Galaxy Store, the App Store and the Microsoft Store.'
                    Intro = 'Each store''s billing, sign-in, updates and in-app reviews for a VpnHood app, and self-updates for an APK handed out outside the stores.'
                    Use = @(
-                       'You sell premium through Google Play or the App Store.'
+                       'You sell premium through Google Play, Galaxy Store or the App Store.'
                        'Your app updates itself and asks for reviews in the store it came from.')
                    Pick = @(
-                       'Google Play: Stores.GooglePlay for billing and sign-in with Google; Stores.GooglePlay.Core for updates and reviews alone.'
+                       'Google Play: Stores.GooglePlay for billing; Stores.GooglePlay.Core for updates and reviews alone. Sign-in with Google is Accounts.Google.Android.'
+                       'Galaxy Store: Stores.GalaxyStore for billing with Samsung In-App Purchase; Stores.GalaxyStore.Core for updates and reviews alone. Sign-in with Google is Accounts.Google.Android, as on Play.'
                        'App Store: Stores.AppStore for billing and Sign in with Apple; Stores.AppStore.Core for updates and reviews alone.'
                        'Microsoft Store: Stores.MicrosoftStore.Core for updates and reviews.'
                        'Outside the stores: Stores.AndroidWeb, for an APK that downloads and installs its own updates. Never in a store''s build: it asks for a permission Google Play forbids for an app''s own updates.') }
@@ -245,6 +246,10 @@
                    Text = 'AdMob''s app-open, interstitial and rewarded ads, with Google''s consent form.'
                    Intro = 'Google AdMob ads for VpnHood apps on Android: app-open, interstitial and rewarded ads, and the consent form of Google''s User Messaging Platform.'
                    Use = @('You show ads in your app on Android, for example in a free tier.') }
+                @{ Name = 'Accounts'; Segment = 'Accounts'; Art = 'images/group-portal.svg'
+                   Text = 'Sign-in with Google on Android, for an app on any store.'
+                   Intro = 'Sign-in with Google for VpnHood apps on Android, through Android''s Credential Manager, and the restore credential that signs a person back in on a new phone. It holds no store''s billing, so an app on Galaxy Store signs in with Google as one on Google Play does.'
+                   Use = @('Your app''s users sign in with their Google account, on Google Play, Galaxy Store or any other Android store.') }
                 @{ Name = 'Portal'; Segment = 'Portal'; Art = 'images/group-portal.svg'
                    Text = 'Accounts, sign-in and web purchases through the VpnHood Portal.'
                    Intro = 'Accounts, sign-in and web purchases for VpnHood apps, through the VpnHood Portal API.'
