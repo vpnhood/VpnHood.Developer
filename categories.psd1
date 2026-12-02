@@ -191,14 +191,17 @@
                    Text = 'Connecting, servers and access keys, settings, profiles, accounts and ads, behind the API a UI reads the app through.'
                    Packages = @('VpnHood.AppLogic.App') }
                 @{ Title = 'Sell premium'
-                   Text = 'Billing through Google Play, Galaxy Store and the App Store, sign-in with Google on any Android store, and accounts and web purchases through your portal.'
-                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay', 'VpnHood.AppLogic.Stores.GalaxyStore', 'VpnHood.AppLogic.Stores.AppStore', 'VpnHood.AppLogic.Accounts.Google.Android', 'VpnHood.AppLogic.Portal') }
+                   Text = 'Billing through Google Play, Galaxy Store, the App Store and the Microsoft Store, sign-in with Google or Apple, and accounts and web purchases through your portal.'
+                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay.Billing', 'VpnHood.AppLogic.Stores.GalaxyStore.Billing', 'VpnHood.AppLogic.Stores.AppStore.Billing', 'VpnHood.AppLogic.Stores.MicrosoftStore.Billing', 'VpnHood.AppLogic.Accounts.Google.Android', 'VpnHood.AppLogic.Accounts.Apple.Ios', 'VpnHood.AppLogic.Portal') }
                 @{ Title = 'Keep it updated'
                    Text = 'Updates from Google Play, Galaxy Store, the App Store and the Microsoft Store, or a website APK that downloads and installs its own.'
-                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay.Core', 'VpnHood.AppLogic.Stores.GalaxyStore.Core', 'VpnHood.AppLogic.Stores.AppStore.Core', 'VpnHood.AppLogic.Stores.MicrosoftStore.Core', 'VpnHood.AppLogic.Stores.AndroidWeb') }
+                   Packages = @('VpnHood.AppLogic.Stores.GooglePlay', 'VpnHood.AppLogic.Stores.GalaxyStore', 'VpnHood.AppLogic.Stores.AppStore', 'VpnHood.AppLogic.Stores.MicrosoftStore', 'VpnHood.AppLogic.Stores.AndroidWeb') }
                 @{ Title = 'Show ads'
                    Text = 'AdMob''s app-open, interstitial and rewarded ads, with Google''s consent form.'
                    Packages = @('VpnHood.AppLogic.Ads.AdMob.Android') }
+                @{ Title = 'Analytics and crash reports'
+                   Text = 'Firebase Analytics and Crashlytics on Android, with the native crashes Crashlytics cannot catch, all following the person''s consent.'
+                   Packages = @('VpnHood.AppLogic.Tracking.Firebase.Android') }
                 @{ Title = 'Run on every platform'
                    Text = 'Android, iOS and tvOS, Windows as a service or a VPN plug-in, and Linux as a root service.'
                    Packages = @('VpnHood.AppLogic.App.Android', 'VpnHood.AppLogic.App.Ios', 'VpnHood.AppLogic.App.WindowsTun', 'VpnHood.AppLogic.App.Linux') }
@@ -231,25 +234,32 @@
                        'AppLogic.Api.WebHost: serve the API, and a web UI''s files, over HTTP.'
                        'AppLogic.Api.HttpClients: reach the app''s web host from somewhere else.') }
                 @{ Name = 'Stores'; Segment = 'Stores'; Art = 'images/group-stores.svg'
-                   Text = 'Billing, sign-in, updates and reviews through Google Play, Galaxy Store, the App Store and the Microsoft Store.'
-                   Intro = 'Each store''s billing, sign-in, updates and in-app reviews for a VpnHood app, and self-updates for an APK handed out outside the stores.'
+                   Text = 'Billing, updates and reviews through Google Play, Galaxy Store, the App Store and the Microsoft Store.'
+                   Intro = 'Each store''s billing, updates and in-app reviews for a VpnHood app, and self-updates for an APK handed out outside the stores. A store''s package by its name has its updates and reviews, which any app on that store can use; its billing is the .Billing package beside it.'
                    Use = @(
-                       'You sell premium through Google Play, Galaxy Store or the App Store.'
+                       'You sell premium through Google Play, Galaxy Store, the App Store or the Microsoft Store.'
                        'Your app updates itself and asks for reviews in the store it came from.')
                    Pick = @(
-                       'Google Play: Stores.GooglePlay for billing; Stores.GooglePlay.Core for updates and reviews alone. Sign-in with Google is Accounts.Google.Android.'
-                       'Galaxy Store: Stores.GalaxyStore for billing with Samsung In-App Purchase; Stores.GalaxyStore.Core for updates and reviews alone. Sign-in with Google is Accounts.Google.Android, as on Play.'
-                       'App Store: Stores.AppStore for billing and Sign in with Apple; Stores.AppStore.Core for updates and reviews alone.'
-                       'Microsoft Store: Stores.MicrosoftStore.Core for updates and reviews.'
+                       'Google Play: Stores.GooglePlay for updates and reviews; Stores.GooglePlay.Billing beside it to sell. Sign-in with Google is Accounts.Google.Android.'
+                       'Galaxy Store: Stores.GalaxyStore for updates and reviews; Stores.GalaxyStore.Billing beside it to sell, with Samsung In-App Purchase. Sign-in with Google is Accounts.Google.Android, as on Play.'
+                       'App Store: Stores.AppStore for updates and reviews; Stores.AppStore.Billing beside it to sell. Sign in with Apple is Accounts.Apple.Ios.'
+                       'Microsoft Store: Stores.MicrosoftStore for updates and reviews; Stores.MicrosoftStore.Billing beside it to sell its subscriptions.'
                        'Outside the stores: Stores.AndroidWeb, for an APK that downloads and installs its own updates. Never in a store''s build: it asks for a permission Google Play forbids for an app''s own updates.') }
                 @{ Name = 'Ads'; Segment = 'Ads'; Art = 'images/group-ads.svg'
                    Text = 'AdMob''s app-open, interstitial and rewarded ads, with Google''s consent form.'
                    Intro = 'Google AdMob ads for VpnHood apps on Android: app-open, interstitial and rewarded ads, and the consent form of Google''s User Messaging Platform.'
                    Use = @('You show ads in your app on Android, for example in a free tier.') }
                 @{ Name = 'Accounts'; Segment = 'Accounts'; Art = 'images/group-portal.svg'
-                   Text = 'Sign-in with Google on Android, for an app on any store.'
-                   Intro = 'Sign-in with Google for VpnHood apps on Android, through Android''s Credential Manager, and the restore credential that signs a person back in on a new phone. It holds no store''s billing, so an app on Galaxy Store signs in with Google as one on Google Play does.'
-                   Use = @('Your app''s users sign in with their Google account, on Google Play, Galaxy Store or any other Android store.') }
+                   Text = 'Sign-in with Google on Android, for an app on any store, and Sign in with Apple.'
+                   Intro = 'Sign-in with Google for VpnHood apps on Android, through Android''s Credential Manager, with the restore credential that signs a person back in on a new phone; and Sign in with Apple on iOS and tvOS. They hold no store''s billing, so an app on Galaxy Store signs in with Google as one on Google Play does.'
+                   Use = @('Your app''s users sign in with their Google account, on Google Play, Galaxy Store or any other Android store, or with their Apple ID.')
+                   Pick = @(
+                       'Accounts.Google.Android: sign-in with Google on Android.'
+                       'Accounts.Apple.Ios: Sign in with Apple on iOS and tvOS.') }
+                @{ Name = 'Tracking'; Segment = 'Tracking'; Art = 'images/part-applib.svg'
+                   Text = 'Firebase Analytics and Crashlytics for an app on Android.'
+                   Intro = 'Firebase Analytics and Crashlytics for VpnHood apps on Android: the app''s usage events, its crash reports, and the native crashes Crashlytics cannot catch, all following the person''s usage-data switch. The app brings its own google-services.json.'
+                   Use = @('You want your Android app''s usage and its crashes in Firebase.') }
                 @{ Name = 'Portal'; Segment = 'Portal'; Art = 'images/group-portal.svg'
                    Text = 'Accounts, sign-in and web purchases through the VpnHood Portal.'
                    Intro = 'Accounts, sign-in and web purchases for VpnHood apps, through the VpnHood Portal API.'
