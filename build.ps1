@@ -342,7 +342,16 @@ Write-Text (Join-Path $WorkDir "docfx.json") ($config | ConvertTo-Json -Depth 20
 Push-Location $PSScriptRoot
 try { dotnet tool restore | Out-Null; if ($LASTEXITCODE) { throw "dotnet tool restore failed" } }
 finally { Pop-Location }
-if (-not $SkipMetadata) { Invoke-Docfx metadata, (Join-Path $WorkDir "docfx.json") }
+# a Java library's binding comes from a real build: in docfx's own MSBuild run the binding generator crashes (BG0000, a
+# NullReferenceException, first with VpnHood.AppLogic.Stores.GalaxyStore.Billing on 2026-12-03), while after a build
+# docfx reads the code it left in obj
+if (-not $SkipMetadata) {
+    foreach ($project in $projects | Where-Object { (Read-Text $_.Csproj) -match '<Android(Maven)?Library\s' }) {
+        dotnet build $project.Csproj -c Release --nologo -v quiet
+        if ($LASTEXITCODE) { throw "dotnet build $($project.Name) failed" }
+    }
+    Invoke-Docfx metadata, (Join-Path $WorkDir "docfx.json")
+}
 
 # --- the API reference: every page into api/, the namespaces grouped by the category of the assembly that holds them
 $apiMain = Join-Path $WorkDir "api-main"
