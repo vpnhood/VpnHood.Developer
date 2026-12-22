@@ -78,11 +78,17 @@ $articles = @(
     [pscustomobject]@{ File = "use-the-engine.md"; Title = "Use the VPN engine in your own app"
         Description = "Connect with VpnHood's VPN engine from your own app: in your own process on Windows, or through the VPN service on Android." }
     [pscustomobject]@{ File = "run-a-server.md"; Title = "Run a VPN server from your own code"
-        Description = "Run VpnHood's server engine in a .NET program of your own, with access keys kept in files: start it, and make a key a client connects with." }
+        Description = "Run VpnHood's server engine in a .NET program of your own, with access keys kept in files: start it, and make a key a client connects with."
+        Hero = @{ Image = "images/hero-server.webp"; Small = "images/hero-server-small.webp"; Width = 2172; Height = 724
+            Alt = "A craftsman turns the lighthouse beacon toward a ship at sea."
+            Clear = "0.31"; Ratio = "2 / 1"; Focus = "right center" } }
     [pscustomobject]@{ File = "app-startup.md"; Title = "How a VpnHood app starts"
         Description = "How a head starts a VpnHood app: who the app is, its options with its store's providers, and what the host builds from them on Android, iOS, Windows and Linux." }
     [pscustomobject]@{ File = "connect.md"; Title = "What happens on Connect"
-        Description = "What a VPN app does from a tap on Connect to Connected: finding a server, the hello, the ad and the adapter; what the app shows meanwhile, and why a connect fails." }
+        Description = "What a VPN app does from a tap on Connect to Connected: finding a server, the hello, the ad and the adapter; what the app shows meanwhile, and why a connect fails."
+        Hero = @{ Image = "images/hero-connect.webp"; Small = "images/hero-connect-small.webp"; Width = 2172; Height = 724
+            Alt = "A hooded woman raises a lantern on a ship as a lighthouse answers across the water."
+            Clear = "0.32"; Ratio = "1.85 / 1"; Focus = "86% center" } }
     # the ad's step for the business, with no code (owner, 2026-11-23: "show how our ad system work on developer. not
     # how code work, in business pov"; 2026-11-25: "lets go", to its own page, one session's story and one drawing)
     [pscustomobject]@{ File = "ads.md"; Title = "How ads work in a VpnHood app"
@@ -111,7 +117,10 @@ $articles = @(
             @{ Heading = "Adding an ad network"; Art = "images/diagram-ad-network-check.svg"
                 Alt = "Before adding an ad network, read its publisher policy on VPN apps: where it accepts them, the network joins the app's AdMob, Chartboost and InMobi; where it does not, don't add it" }) }
     [pscustomobject]@{ File = "client-architecture.md"; Title = "VpnHood Client Architecture"
-        Description = "A VpnHood app is a head over five layers - the UI, its host, the app's logic, the VPN engine and networking - which meet at two contracts; which part to use for what you build." }
+        Description = "A VpnHood app is a head over five layers - the UI, its host, the app's logic, the VPN engine and networking - which meet at two contracts; which part to use for what you build."
+        Hero = @{ Image = "images/hero-architecture.webp"; Small = "images/hero-architecture-small.webp"; Width = 2172; Height = 724
+            Alt = "A hooded woman and a craftsman study a model ship separated into five layers."
+            Clear = "0.24"; Ratio = "2.2 / 1"; Focus = "right center" } }
     [pscustomobject]@{ File = "vpn-engine.md"; Title = "How the VPN engine works"
         Description = "How VpnHood's VPN engine takes the adapter the platform makes, and how each packet travels between the adapter, the tunnel and the server." }
 )

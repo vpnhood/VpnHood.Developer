@@ -105,3 +105,10 @@ hooded guardian holds the gate open, and the other guardian turns an hourglass. 
 was made in Leonardo at its widest, 21:9, and is kept outside this repository with its prompt.
 Run `python tools/export-ads-hero.py PATH_TO_MASTER.jpg` (Pillow required) to export the desktop and small WebP
 images: it crops the master to the banner's 3:1, keeping the lantern above the poster, then resizes and compresses it.
+
+## Connect, server and client architecture artwork
+
+The Connect and server guides show the same exchange from the ship and the lighthouse. The client architecture
+guide shows a ship model in five layers. Run `python tools/export-guide-heroes.py PATH_TO_MASTERS` with Pillow
+and the original `connect.png`, `server.png` and `architecture.png` in that directory. The exports keep the whole
+scene at 2172×724 and 1440×480. Each article's `Hero` in `build.ps1` sets the framing for narrow screens.
