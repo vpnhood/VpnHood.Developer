@@ -619,9 +619,12 @@ $samples = [regex]::Replace($samples, '\]\(([^)\s#:]+)\)', {
 })
 $samples = $samples -replace '\]\(https://developer\.vpnhood\.com/([^)\s#]+?)\.html', '](../$1.md'
 $samples = [regex]::Replace($samples, '(?m)^(#{2,5}) ', '#$1 ')
+$samplesFront = [ordered]@{ title = "Samples and templates"
+    description = "VpnHood's app template and its samples: a whole VPN app to make your own, and small apps that each show one part of VpnHood at work." }
+Add-Hero $samplesFront $samplesFront.title @{ Image = "images/hero-samples.webp"; Small = "images/hero-samples-small.webp"
+    Width = 2172; Height = 724; Clear = "0.24"; Ratio = "2.2 / 1"; Focus = "right center"
+    Alt = "A craftsman inspects a model sailboat while a hooded woman studies the other models on the forge workbench." }
 $page = @"
-# Samples and templates
-
 Start from a template to make a whole app of your own, or read a sample to see one part of VpnHood at work. Each is a
 repository on GitHub, built on VpnHood's NuGet packages.
 
@@ -635,9 +638,7 @@ repository on GitHub, built on VpnHood's NuGet packages.
 
 $samples
 "@
-Write-Text (Join-Path $WorkDir "samples/index.md") ((ConvertTo-FrontMatter ([ordered]@{
-    description = "VpnHood's app template and its samples: a whole VPN app to make your own, and small apps that each show one part of VpnHood at work." })) +
-    (Add-ApiLinks $page))
+Write-Text (Join-Path $WorkDir "samples/index.md") ((ConvertTo-FrontMatter $samplesFront) + (Add-ApiLinks $page))
 Write-Text (Join-Path $WorkDir "samples/toc.yml") (($sampleToc -join "`n") + "`n")
 
 # --- a page for every group: what it is for, when to use it, which package to take, and its packages (owner, 2026-11-13:
